@@ -5,11 +5,13 @@ from django.utils import timezone
 
 # Create your models here.
 class PublishedManager(models.Manager):
+    # automatically filters posts that are published
     def get_queryset(self):
         return super().get_queryset().filter(status=Post.Status.PUBLISHED)
 
 
 class Post(models.Model):
+    # subclass to status property
     class Status(models.TextChoices):
         DRAFT = "DF", "Draft"
         PUBLISHED = "PB", "Published"

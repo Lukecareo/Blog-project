@@ -1,4 +1,3 @@
-from django.core.paginator import EmptyPage, Paginator, PageNotAnInteger
 from django.shortcuts import render, get_object_or_404
 from django.views.decorators.http import require_POST
 from django.http import Http404

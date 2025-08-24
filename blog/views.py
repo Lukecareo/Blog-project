@@ -39,7 +39,15 @@ def post_detail(request, year, month, day, post):
         publish__month=month,
         publish__day=day,
     )
-    return render(request, "blog/post/detail.html", {"post": post})
+    # List of active comments for this post
+    comments = post.comments.filter(active=True)
+    # Form for the users to comment
+    form = CommentForm()
+    return render(
+        request,
+        "blog/post/detail.html",
+        {"post": post, "comments": comments, "form": form},
+    )
 
 
 def post_share(request, post_id):
@@ -71,7 +79,7 @@ def post_share(request, post_id):
     )
 
 
-# Only triggers when sent back at POST request
+# Only triggers when POST request back
 @require_POST
 def post_comment(request, post_id):
     post = get_object_or_404(Post, id=post_id, status=Post.Status.PUBLISHED)
@@ -85,3 +93,8 @@ def post_comment(request, post_id):
         comment.post = post
         # Save the commment to the database
         comment.save()
+    return render(
+        request,
+        "blog/post/comment.html",
+        {"post": post, "form": form, "comment": comment},
+    )

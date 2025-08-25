@@ -1,3 +1,28 @@
-myenv/
+# Byte-compiled files
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Environment variables
 .env
-.vscode
+myenv/
+
+# Database
+db.sqlite3
+
+# User-uploaded files
+/media/
+
+# Static files for production
+/static/
+
+# Django-specific logs
+*.log
+
+# IDE-specific files (e.g., from VS Code, PyCharm)
+.vscode/
+.idea/

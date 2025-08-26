@@ -26,3 +26,5 @@ db.sqlite3
 # IDE-specific files (e.g., from VS Code, PyCharm)
 .vscode/
 .idea/
+__pycache__/
+ *.pyc

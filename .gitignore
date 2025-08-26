@@ -27,4 +27,5 @@ db.sqlite3
 .vscode/
 .idea/
 __pycache__/
- *.pyc
+*.pyc
+mysite/__pycache__

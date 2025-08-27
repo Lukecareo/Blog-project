@@ -79,7 +79,9 @@ WSGI_APPLICATION = "mysite.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "NAME": config("DB_NAME"),
+        "PASSWORD": config("DB_USER"),
+        "HOST": config("DB_HOST"),
     }
 }
 

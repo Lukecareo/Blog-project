@@ -20,7 +20,6 @@ class Post(models.Model):
 
     slug = models.SlugField(max_length=250, unique_for_date="publish")
     title = models.CharField(max_length=250)
-    slug = models.SlugField(max_length=250)
     author = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="blog_posts"
     )
